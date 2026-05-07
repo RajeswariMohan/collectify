@@ -1,0 +1,48 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: ${INVOICE_UPLOAD_MAX_FILE_SIZE:512MB}
+      max-request-size: ${INVOICE_UPLOAD_MAX_REQUEST_SIZE:520MB}
+
+  datasource:
+    url: jdbc:sqlite:invoicechaser.db
+    driver-class-name: org.sqlite.JDBC
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+
+invoice:
+  storage:
+    path: ${INVOICE_STORAGE_PATH:${user.home}/invoicechaser/invoice-storage}
+  notifications:
+    from-email: ${MAIL_FROM:${MAIL_USERNAME:no-reply@invoicechaser.local}}
+    email-delivery-mode: ${EMAIL_DELIVERY_MODE:SMTP}
+    reminder-days-before-due: ${REMINDER_DAYS_BEFORE_DUE:3}
+    reminder-interval-days: ${REMINDER_INTERVAL_DAYS:1}
+    scheduler-enabled: ${REMINDER_SCHEDULER_ENABLED:true}
+    reminder-send-time: ${REMINDER_SEND_TIME:09:00}
+    reminder-time-zone: ${REMINDER_TIME_ZONE:}
+    payment-base-url: ${PAYMENT_BASE_URL:}
+  security:
+    settings-encryption-key: ${INVOICE_SETTINGS_ENCRYPTION_KEY:}
+
+logging:
+  level:
+    root: INFO
+    com.invoicechaser: INFO

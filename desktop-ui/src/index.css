@@ -1,0 +1,12 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}

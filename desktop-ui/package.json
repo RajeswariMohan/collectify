@@ -1,0 +1,92 @@
+{
+  "name": "desktop-ui",
+  "private": true,
+  "version": "0.1.0",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite",
+    "dev:electron": "wait-on tcp:5173 && electron electron/main.cjs",
+    "dev": "concurrently -k \"npm:dev:web\" \"npm:dev:electron\"",
+    "prepare:backend": "node scripts/prepare-backend.mjs",
+    "prepare:offline": "npm run prepare:backend",
+    "build:web": "tsc -b && vite build",
+    "build": "npm run build:web",
+    "build:desktop": "npm run prepare:offline && npm run build:web && electron-builder",
+    "build:desktop:win": "npm run prepare:offline && npm run build:web && electron-builder --win --x64 --arm64",
+    "build:desktop:mac": "npm run prepare:offline && npm run build:web && electron-builder --mac --universal",
+    "test:license": "node --test electron/license.test.cjs",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.99.0",
+    "axios": "^1.15.0",
+    "concurrently": "^9.2.1",
+    "jszip": "^3.10.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "wait-on": "^9.0.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.collectify.desktop",
+    "productName": "Collectify",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "!electron/**/*.test.cjs",
+      "build/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/backend",
+        "to": "backend",
+        "filter": [
+          "*.jar"
+        ]
+      }
+    ],
+    "icon": "build/icon.png",
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "fileAssociations": [
+      {
+        "ext": "txt",
+        "name": "Collectify Text File",
+        "description": "Text file opened by Collectify",
+        "role": "Editor",
+        "icon": "build/txt-file.ico"
+      }
+    ]
+  }
+}

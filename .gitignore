@@ -1,0 +1,28 @@
+# Build outputs
+target/
+desktop-ui/dist/
+desktop-ui/release/
+
+# Dependencies
+desktop-ui/node_modules/
+.venv/
+.venv-samples/
+
+# Local runtime data
+*.db
+*.db-*
+*.db.bak.*
+invoice-storage/
+logs/
+*.log
+
+# Local uploads/test artifacts
+batch_test.zip
+invoice_*.pdf
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+desktop-ui/build/
+desktop-ui/build/

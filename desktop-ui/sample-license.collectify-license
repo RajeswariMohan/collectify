@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "payload": {
+    "product": "Collectify",
+    "licenseId": "9b333991-87aa-4262-92fe-71117fb60d55",
+    "customer": "Sample Collectify Customer",
+    "email": "sample.customer@example.com",
+    "plan": "PRO",
+    "issuedAt": "2026-04-30",
+    "expiresAt": "2027-04-30"
+  },
+  "signature": "SG0VIGny9YALhXY8x5LR2SyGLadrMlr7Jwgfd0eqyNhyoprESzM02eSiqGaV4eQqh3O3KnFwLKU7oBz_9OloAw"
+}
